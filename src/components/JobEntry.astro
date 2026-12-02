@@ -10,10 +10,10 @@ const { job } = Astro.props;
 <li>
   <h3>{job.title} <time datetime={job.datetime}>{job.dateRange}</time></h3>
   {job.promotion && <p class="promotion">{job.promotion}</p>}
-  <h4><span class="product">{job.product}</span> &bull; <span class="company">{job.company}</span></h4>
-  <p>{job.summary}</p>
+  <h4><strong class="product">{job.product}</strong> — <em class="company">{job.company}</em></h4>
+  <p set:html={job.summary} />
   <ul>
     {job.bullets.map((bullet) => <li set:html={bullet} />)}
   </ul>
-  <p><strong>Technologies:</strong> <em>{job.technologies}</em></p>
+  <p class="tech">Technologies: {job.technologies}</p>
 </li>
