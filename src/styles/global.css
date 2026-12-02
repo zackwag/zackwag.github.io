@@ -451,6 +451,13 @@ address {
         gap: 0.25rem;
     }
 
+    .about p,
+    .work-experience p,
+    .work-experience li ul li,
+    .patent-entry p {
+        text-align: left;
+    }
+
     .project-grid {
         grid-template-columns: 1fr;
     }
