@@ -1,6 +1,6 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Zachary Wagner",
+    "short_name": "ZW",
     "icons": [
         {
             "src": "images/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#1a1a2e",
+    "background_color": "#f8f7f4",
     "display": "standalone"
 }

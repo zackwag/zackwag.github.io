@@ -1,0 +1,13 @@
+---
+interface Props {
+  current?: 'resume' | 'projects';
+}
+
+const { current } = Astro.props;
+---
+<nav class="nav">
+  <div class="nav-links">
+    <a href="/" class:list={[{ active: current === 'resume' }]}>Resume</a>
+    <a href="/projects" class:list={[{ active: current === 'projects' }]}>Projects</a>
+  </div>
+</nav>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import '../styles/global.css';
+import { categories } from '../data/projects';
+
+const langColors: Record<string, string> = {
+  JavaScript: '#f1e05a',
+  TypeScript: '#3178c6',
+  Python: '#3572a5',
+  Go: '#00add8',
+  Swift: '#f05138',
+  'Objective-C': '#438eff',
+  Shell: '#89e051',
+  Ruby: '#701516',
+};
+
+// Fetch star counts from GitHub at build time
+const repoNames = categories.flatMap((c) => c.projects.map((p) => p.name));
+const starMap = new Map<string, number>();
+
+await Promise.all(
+  repoNames.map(async (name) => {
+    try {
+      const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+      const token = import.meta.env.GITHUB_TOKEN;
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+      const res = await fetch(`https://api.github.com/repos/zackwag/${name}`, { headers });
+      if (res.ok) {
+        const data = await res.json();
+        starMap.set(name, data.stargazers_count ?? 0);
+      }
+    } catch {
+      // Fall back to no stars on network error
+    }
+  }),
+);
+
+const MAX_SHOWN = 6;
+---
+<BaseLayout title="Zachary Wagner | Projects">
+  <Nav current="projects" />
+  <div class="page">
+    <header class="projects-header">
+      <h1>Projects</h1>
+      <p>Open source tools I build and maintain.</p>
+    </header>
+
+    {categories.map((category) => {
+      const projects = category.projects;
+      const sortByStars = (a: typeof projects[0], b: typeof projects[0]) => {
+        const diff = (starMap.get(b.name) ?? 0) - (starMap.get(a.name) ?? 0);
+        return diff !== 0 ? diff : a.name.localeCompare(b.name);
+      };
+      const featured = projects.filter((p) => p.featured).sort(sortByStars);
+      const rest = projects.filter((p) => !p.featured).sort(sortByStars);
+      const shown = rest.slice(0, MAX_SHOWN - featured.length);
+      const hidden = rest.length - shown.length;
+
+      return (
+        <section class="project-category">
+          <h2>{category.title}</h2>
+          <p>{category.description}</p>
+          <div class="project-grid">
+            {featured.map((project) => {
+              const stars = starMap.get(project.name) ?? 0;
+              return (
+                <a href={project.url} class="project-card featured" target="_blank" rel="noopener noreferrer">
+                  <span class="project-card-name">{project.name}</span>
+                  <span class="project-card-desc">{project.description}</span>
+                  <span class="project-card-meta">
+                    <span class="project-card-lang">
+                      <span class="lang-dot" style={`background: ${langColors[project.language] ?? 'var(--slate)'}`}></span>
+                      {project.language}
+                    </span>
+                    {stars > 0 && <span>★ {stars}</span>}
+                  </span>
+                </a>
+              );
+            })}
+            {shown.map((project) => {
+              const stars = starMap.get(project.name) ?? 0;
+              return (
+                <a href={project.url} class="project-card" target="_blank" rel="noopener noreferrer">
+                  <span class="project-card-name">{project.name}</span>
+                  <span class="project-card-desc">{project.description}</span>
+                  <span class="project-card-meta">
+                    <span class="project-card-lang">
+                      <span class="lang-dot" style={`background: ${langColors[project.language] ?? 'var(--slate)'}`}></span>
+                      {project.language}
+                    </span>
+                    {stars > 0 && <span>★ {stars}</span>}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          {hidden > 0 && (
+            <a href="https://github.com/zackwag?tab=repositories" class="category-more" target="_blank" rel="noopener noreferrer">
+              and {hidden} more on GitHub
+            </a>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

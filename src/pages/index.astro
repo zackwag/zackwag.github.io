@@ -1,57 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Sidebar from '../components/Sidebar.astro';
+import Nav from '../components/Nav.astro';
 import JobEntry from '../components/JobEntry.astro';
 import RelativeYear from '../components/RelativeYear.astro';
 import '../styles/global.css';
-import { contact, jobs, patents, education, experienceStartYear } from '../data/resume';
+import { contact, jobs, patents, skills, education, experienceStartYear } from '../data/resume';
 ---
 <BaseLayout title={`${contact.name} | ${contact.title} in Philadelphia`}>
-  <div class="container">
-    <Sidebar />
-    <div class="main-content">
-      <div class="desktop-heading">
-        <h1>{contact.name}</h1>
-        <address class="print-heading">{contact.location} &bull; {contact.phoneDisplay} &bull; {contact.email} &bull; <a href={contact.linkedin.href}>{contact.linkedin.label}</a> &bull; <a href={contact.github.href}>{contact.github.label}</a></address>
-        <h3 class="job-title">{contact.title}</h3>
-      </div>
-      <div class="preamble">
-        <h2>About Me</h2>
-        <p>
-          I am a {contact.title} with <RelativeYear yearStart={experienceStartYear} /> of experience designing and building
-          distributed systems at scale. I specialize in Java and Go, with a background spanning C#, Python, and TypeScript.
-          I hold a Bachelor of Science in Computer Science from West Chester University and live in South Philadelphia with
-          my wife Ellen, our daughter Amelia, our son Robert, and our two beagles.
-        </p>
-        <p>
-          Outside of work, I enjoy home automation, collecting classic rock vinyl, films, gaming, and cheering for the
-          Phillies — usually all at once.
-        </p>
-      </div>
-      <div class="work-experience">
-        <h2>Work Experience</h2>
-        <ul>
-          {jobs.map((job) => <JobEntry job={job} />)}
-        </ul>
-      </div>
-      <div class="education">
-        <h2>Education</h2>
-        <div class="degree">
-          <h3>{education.degree} <time datetime={education.datetime}>{education.dateRange}</time></h3>
-          <h4><span class="product">{education.field}</span> &bull; <span class="company">{education.school}</span></h4>
+  <Nav current="resume" />
+  <div class="page">
+    <header class="resume-header">
+      <div class="resume-header-row">
+        <img class="avatar" src={contact.avatar} alt={`Photo of ${contact.name}`} />
+        <div>
+          <h1>{contact.name}</h1>
+          <p class="title">{contact.title}</p>
+          <div class="contact-row">
+            <span>{contact.location}</span>
+            <span class="print-only">{contact.phoneDisplay}</span>
+            <a href="mailto:zackwag@gmail.com">
+              <span class="screen-only">{contact.email}</span>
+              <span class="print-only">zackwag@gmail.com</span>
+            </a>
+            <a href={contact.linkedin.href}>
+              <span class="screen-only">{contact.linkedin.label}</span>
+              <span class="print-only">linkedin.com/in/zackwag</span>
+            </a>
+            <a href={contact.github.href}>
+              <span class="screen-only">{contact.github.label}</span>
+              <span class="print-only">github.com/zackwag</span>
+            </a>
+          </div>
         </div>
       </div>
-      <div class="patents">
-        <h2>Patents</h2>
-        {patents.map((patent) => (
-          <div class="patent">
-            <h3>{patent.title} <time datetime={patent.datetime}>{patent.dateGranted}</time></h3>
-            <h4><span class="product">{patent.patentNumber}</span> &bull; <span class="company">{patent.assignee}</span></h4>
-            <p>{patent.summary}</p>
-            <p><strong>Co-inventors:</strong> <em>{patent.coInventors.join(', ')}</em></p>
-          </div>
-        ))}
-      </div>
+    </header>
+
+    <div class="about">
+      <p>
+        I'm a {contact.title} with <RelativeYear yearStart={experienceStartYear} /> of experience designing and building
+        distributed systems at scale. I specialize in Java and Go, with a background spanning C#, Python, and TypeScript.
+        I hold a BS in Computer Science from West Chester University and live in South Philadelphia with
+        my wife Ellen, our daughter Amelia, our son Robert, and our two beagles.
+      </p>
+      <p>
+        Outside of work, I enjoy home automation, collecting classic rock vinyl, films, gaming, and cheering for the
+        Phillies — usually all at once.
+      </p>
     </div>
+
+    <section class="work-experience" id="experience">
+      <h2><a href="#experience">Experience</a></h2>
+      <ul>
+        {jobs.map((job) => <JobEntry job={job} />)}
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2><a href="#skills">Skills</a></h2>
+      <ul class="skills-list">
+        {skills.map((skill) => (
+          <li>
+            <span class="skill-name">{skill.name}</span>
+            <span class="skill-years"><RelativeYear yearStart={skill.yearStart} yearEnd={skill.yearEnd} /></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2><a href="#education">Education</a></h2>
+      <div class="education-entry">
+        <h3>{education.degree} <time datetime={education.datetime}>{education.dateRange}</time></h3>
+        <h4><span class="product">{education.field}</span> — <span class="company">{education.school}</span></h4>
+      </div>
+    </section>
+
+    <section id="patents">
+      <h2><a href="#patents">Patents</a></h2>
+      {patents.map((patent) => (
+        <div class="patent-entry">
+          <h3><a href={patent.url} target="_blank" rel="noopener noreferrer">{patent.title}</a> <time datetime={patent.datetime}>{patent.dateGranted}</time></h3>
+          <h4><span class="product">{patent.patentNumber}</span> — <span class="company">{patent.assignee}</span></h4>
+          <p>{patent.summary}</p>
+          <p class="tech">Co-inventors: {patent.coInventors.join(', ')}</p>
+        </div>
+      ))}
+    </section>
   </div>
 </BaseLayout>

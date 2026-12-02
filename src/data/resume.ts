@@ -24,6 +24,7 @@ export interface Patent {
   assignee: string;
   coInventors: string[];
   summary: string;
+  url: string;
 }
 
 export const contact = {
@@ -38,18 +39,13 @@ export const contact = {
   avatar: 'https://avatars.githubusercontent.com/u/5261774',
 };
 
-export const about = [
-  `I am a Staff Software Engineer with {yearsExperience} of experience designing and building distributed systems at scale. I specialize in Java and Go, with a background spanning C#, Python, and TypeScript. I hold a Bachelor of Science in Computer Science from West Chester University and live in South Philadelphia with my wife Ellen, our daughter Amelia, our son Robert, and our two beagles.`,
-  `Outside of work, I enjoy home automation, collecting classic rock vinyl, films, gaming, and cheering for the Phillies — usually all at once.`,
-];
-
 export const skills: Skill[] = [
-  { name: 'Go', yearStart: 2024 },
-  { name: 'k8s', yearStart: 2023 },
-  { name: 'TypeScript', yearStart: 2019, yearEnd: 2023 },
-  { name: 'Python', yearStart: 2017 },
   { name: 'Java', yearStart: 2017 },
+  { name: 'Python', yearStart: 2017 },
   { name: 'C#', yearStart: 2006, yearEnd: 2017 },
+  { name: 'TypeScript', yearStart: 2019, yearEnd: 2023 },
+  { name: 'k8s', yearStart: 2023 },
+  { name: 'Go', yearStart: 2024 },
 ];
 
 export const jobs: Job[] = [
@@ -58,8 +54,8 @@ export const jobs: Job[] = [
     dateRange: '2023 – Present',
     datetime: '2023',
     product: 'Bolt Cloud',
-    company: 'Warner Bros. Discovery',
-    summary: 'Co-lead of the Boundary Orchestration and Enrichment team at Warner Bros. Discovery.',
+    company: 'Skydance (formerly Warner Bros. Discovery)',
+    summary: 'Co-lead of the Boundary Orchestration and Enrichment team.',
     bullets: [
       'Co-owns <strong>Kompass</strong>, an Istio Gateway External Processor that applies configurable Kubernetes CRD-based "Boundary Concerns" to govern requests at the cluster edge',
       'Designed and implemented fixed-window rate limiting and S2S Okta JWT authentication as Boundary Concerns',
@@ -92,7 +88,7 @@ export const jobs: Job[] = [
     company: 'Greater Philadelphia Chamber of Commerce',
     summary: 'Sole developer on a 4-person IT team at the Greater Philadelphia Chamber of Commerce, starting as an intern and growing into the organization\'s primary technical architect.',
     bullets: [
-      'Rewrote the public-facing website in ASP.NET C# and built custom extensions to the organization\'s Weblink CRM, including event management, member management, and a prospecting/sales pipeline system',
+      'Rewrote the public-facing website in ASP.NET C# and built custom extensions to the organization\'s <strong>Weblink CRM</strong>, including event management, member management, and a prospecting/sales pipeline system',
       'Integrated a payment gateway, replacing a manual process where staff were hand-writing credit card information — significantly improving security and operational efficiency',
       'Built a room scheduling minisite in ASP.NET MVC, backed by a cached Exchange database, displayed on iPads outside meeting rooms to show real-time availability at a glance',
       'Solely responsible for all technical decisions, development, and maintenance across the organization\'s digital properties for over a decade',
@@ -110,6 +106,7 @@ export const patents: Patent[] = [
     assignee: 'Comcast Cable Communications, LLC',
     coInventors: ['Tony Nguyen', 'Yong Ji', 'Alison Stiel'],
     summary: 'Systems, apparatuses, and methods for synchronizing output across multiple user devices by mapping what a user is watching to functionality on secondary devices. Manifest files describing audio and video features of content segments let secondary devices trigger visual effects in sync with a primary device\'s playback.',
+    url: 'https://patents.google.com/patent/US12250421B2',
   },
 ];
 
